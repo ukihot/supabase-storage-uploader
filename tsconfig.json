@@ -1,0 +1,47 @@
+{
+  "compilerOptions": {
+    /* === 出力設定 === */
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "target": "ES2020",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2021"],
+
+    /* === Node.js 実行環境 === */
+    "types": ["node"],
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+
+    /* === ソースマップと型定義 === */
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": false, // declarationMapはGitHub Actions用には不要
+
+    /* === 型安全強化 === */
+    "strict": true,
+    "noImplicitAny": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "forceConsistentCasingInFileNames": true,
+
+    /* === スタイル・エラーチェック === */
+    "noImplicitReturns": true,
+    "noUnusedLocals": false,       // esbuildでtree-shakeされるので開発時は緩めに
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "allowUnreachableCode": false,
+
+    /* === モジュール構文関連 === */
+    "isolatedModules": true,
+    "verbatimModuleSyntax": false, // ESM出力が乱れやすいためfalse推奨
+    "moduleDetection": "force",
+
+    /* === 互換性・開発体験 === */
+    "skipLibCheck": true,
+    "incremental": true,
+    "pretty": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

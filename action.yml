@@ -1,0 +1,26 @@
+name: "Supabase Storage Uploader"
+description: "Upload files to Supabase Storage from GitHub Actions"
+author: "Yu Tokunaga"
+inputs:
+  bucket:
+    description: "Target Supabase storage bucket"
+    required: true
+  file_path:
+    description: "Path to the file to upload"
+    required: true
+  content_type:
+    description: "MIME type of the file"
+    required: false
+  cache_control:
+    description: "Cache-Control header value"
+    required: false
+  upsert:
+    description: "Whether to overwrite if file already exists"
+    required: false
+    default: "false"
+outputs:
+  object_key:
+    description: "Path of the uploaded object in Supabase storage"
+runs:
+  using: "node20"
+  main: "dist/index.js"
